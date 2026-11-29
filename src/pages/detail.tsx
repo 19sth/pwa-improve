@@ -15,6 +15,10 @@ import {
 import { linearRegression, linearRegressionLine } from "simple-statistics";
 import { differenceInDays, eachDayOfInterval, format, max, subDays } from "date-fns";
 import MuTakoz from "../components/mutakoz";
+import {
+  formatNextDayPrediction,
+  predictNextDayValue,
+} from "../utils/nextDayPrediction";
 
 interface IChartData {
   date: Date;
@@ -292,6 +296,14 @@ function prepareAnalyticsData(
   detailInfo.push({
     label: `3-day status`,
     value: recentStatus,
+  });
+
+  // Same line and day index as the chart: the next index after the last point.
+  detailInfo.push({
+    label: "Tomorrow",
+    value: formatNextDayPrediction(
+      predictNextDayValue(regg, interpolatedRecords.length)
+    ),
   });
 
   return detailInfo;
